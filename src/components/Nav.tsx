@@ -66,7 +66,7 @@ export default function Nav() {
             : "bg-bg/50 border-surface-border/40 backdrop-blur-xl"
         }`}
       >
-        <span className="font-heading font-bold mr-3 text-sm tracking-tight bg-gradient-to-r from-accent to-aqua bg-clip-text text-transparent">skypots.</span>
+        <button onClick={() => handleClick("#hero")} className="font-heading font-bold mr-3 text-sm tracking-tight bg-gradient-to-r from-accent to-aqua bg-clip-text text-transparent" aria-label="Back to top">skypots.</button>
         <div className="hidden md:flex gap-0.5">
           {links.map((l) => (
             <button
@@ -74,7 +74,7 @@ export default function Nav() {
               onClick={() => handleClick(l.href)}
               className={`relative text-[13px] font-medium px-3 py-1.5 rounded-full transition-all duration-200 ${
                 active === l.href
-                  ? "text-accent"
+                  ? "bg-accent/10 text-accent"
                   : "text-text-secondary hover:text-text-primary"
               }`}
             >

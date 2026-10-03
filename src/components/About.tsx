@@ -25,7 +25,7 @@ const tags = [
 
 export default function About() {
   return (
-    <section id="about" className="relative py-24 md:py-32 overflow-hidden">
+    <section id="about" className="section-shell relative py-24 md:py-32 overflow-hidden">
       {/* Background accent blobs */}
       <div className="absolute top-0 right-0 w-[500px] h-[400px] bg-[radial-gradient(ellipse,rgba(56,189,248,0.05)_0%,transparent_70%)] pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[300px] bg-[radial-gradient(ellipse,rgba(45,212,191,0.04)_0%,transparent_70%)] pointer-events-none" />
@@ -41,7 +41,7 @@ export default function About() {
 
       <div className="max-w-5xl mx-auto px-5 md:px-8 relative z-10">
         <FadeIn>
-          <p className="font-mono text-[11px] text-accent uppercase tracking-[4px] mb-4">Captain&apos;s log</p>
+          <p className="section-kicker">Captain&apos;s log</p>
           <h2 className="font-heading text-3xl md:text-5xl font-[800] tracking-tight leading-[1.05] mb-3 max-w-2xl">
             Five years deep, still surfacing new layers of the onchain ocean.
           </h2>

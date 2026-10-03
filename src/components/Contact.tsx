@@ -14,7 +14,7 @@ export default function Contact() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true });
   return (
-    <section id="contact" className="relative py-24 md:py-32 overflow-hidden">
+    <section id="contact" className="section-shell relative py-24 md:py-32 overflow-hidden">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-[radial-gradient(ellipse,rgba(56,189,248,0.06)_0%,transparent_70%)] pointer-events-none" />
       <div className="absolute bottom-0 right-0 w-[400px] h-[300px] bg-[radial-gradient(ellipse,rgba(45,212,191,0.05)_0%,transparent_70%)] pointer-events-none" />
 
@@ -41,7 +41,7 @@ export default function Contact() {
           </div>
 
           <div className="relative z-[1]">
-            <p className="font-mono text-[11px] text-accent uppercase tracking-[4px] mb-4">Surface</p>
+            <p className="section-kicker justify-center">Surface</p>
             <h2 className="font-heading text-3xl md:text-5xl font-[800] tracking-tight leading-[1.05] mb-4">
               Drop me a signal.
             </h2>

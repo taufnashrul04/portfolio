@@ -87,13 +87,13 @@ export default function Stats() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true });
   return (
-    <section id="stats" className="relative py-24 md:py-32 overflow-hidden">
+    <section id="stats" className="section-shell relative py-24 md:py-32 overflow-hidden">
       <div className="absolute top-1/3 right-0 w-[500px] h-[400px] bg-[radial-gradient(ellipse,rgba(56,189,248,0.04)_0%,transparent_70%)] pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[300px] bg-[radial-gradient(ellipse,rgba(45,212,191,0.03)_0%,transparent_70%)] pointer-events-none" />
 
       <div className="max-w-5xl mx-auto px-5 md:px-8 relative z-10">
         <motion.div ref={ref} initial={{ opacity: 0, y: 24 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.5 }} className="mb-12">
-          <p className="font-mono text-[11px] text-accent uppercase tracking-[4px] mb-4">Sonar readings</p>
+          <p className="section-kicker">Sonar readings</p>
           <div className="flex items-baseline gap-3 flex-wrap">
             <h2 className="font-heading text-3xl md:text-5xl font-[800] tracking-tight leading-[1.05]">
               Numbers from the surface.
@@ -108,7 +108,7 @@ export default function Stats() {
         </motion.div>
 
         {/* Hero stats: 3 big cards */}
-        <div className="grid grid-cols-3 gap-3 md:gap-4 mb-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 md:gap-4 mb-3">
           {heroStats.map((s, i) => <HeroStat key={s.label} s={s} i={i} />)}
         </div>
 
