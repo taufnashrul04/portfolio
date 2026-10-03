@@ -26,8 +26,8 @@ function Typewriter() {
   }, [text, deleting, idx]);
 
   return (
-    <span className="font-mono text-text-secondary text-base md:text-lg">
-      {text}<span className="inline-block w-[2px] h-[1.1em] bg-accent ml-0.5 align-text-bottom animate-pulse" />
+    <span className="inline-flex min-w-[18ch] items-center justify-center font-mono text-sm text-accent md:text-base">
+      {text}<span className="ml-1 inline-block h-[1.1em] w-[2px] animate-pulse bg-accent align-text-bottom" />
     </span>
   );
 }
@@ -127,7 +127,7 @@ const socials = [
 
 export default function Hero() {
   return (
-    <section id="hero" className="relative min-h-screen flex items-center justify-center text-center overflow-hidden pt-24">
+    <section id="hero" className="relative flex min-h-[760px] items-center justify-center overflow-hidden px-0 py-28 text-center md:min-h-[820px] md:py-32">
       {/* Sun-shaft light from above. Drifting god rays */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div
@@ -146,7 +146,9 @@ export default function Hero() {
 
       {/* Backdrop halos */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] bg-[radial-gradient(ellipse,rgba(56,189,248,0.10)_0%,transparent_70%)]" />
+        <div className="hero-aura absolute top-1/3 left-1/2 h-[600px] w-[800px] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(ellipse,rgba(56,189,248,0.10)_0%,transparent_70%)]" />
+        <div className="hero-orb absolute left-[20%] top-[28%] h-2 w-2 rounded-full bg-aqua/70 shadow-[0_0_18px_rgba(45,212,191,0.85)]" />
+        <div className="hero-orb hero-orb-delayed absolute right-[18%] top-[58%] h-1.5 w-1.5 rounded-full bg-accent/80 shadow-[0_0_16px_rgba(56,189,248,0.85)]" />
         <div className="absolute bottom-0 left-0 right-0 h-[260px] bg-gradient-to-t from-bg via-bg/60 to-transparent" />
       </div>
 
@@ -163,13 +165,13 @@ export default function Hero() {
       <Kelp className="absolute bottom-0 right-3 w-10 md:w-14 h-44 md:h-64 opacity-45 z-[3]" variant="c" delay={1.6} />
       <Kelp className="absolute bottom-0 right-14 w-8 md:w-10 h-36 md:h-52 opacity-30 z-[3]" variant="a" delay={2.4} />
 
-      <div className="relative z-10 flex flex-col items-center gap-5 px-5">
+      <div className="relative z-10 flex w-full max-w-2xl flex-col items-center gap-4 px-5 md:gap-5">
         {/* PFP with sonar ping rings */}
         <motion.div
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="relative"
+          className="relative hero-avatar"
         >
           {/* sonar ping rings */}
           <div className="sonar absolute inset-0 rounded-full pointer-events-none" />
@@ -200,8 +202,15 @@ export default function Hero() {
           <span className="w-1 h-1 rounded-full bg-aqua animate-pulse" />
         </motion.div>
 
-        {/* Typewriter */}
-        <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.35, duration: 0.5 }}>
+        {/* Typewriter role badge */}
+        <motion.div
+          initial={{ y: 20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.35, duration: 0.5 }}
+          className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-bg/40 px-3.5 py-1.5 backdrop-blur-sm"
+        >
+          <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_10px_rgba(56,189,248,0.9)]" />
+          <span className="font-mono text-[9px] uppercase tracking-[2px] text-text-tertiary">Role</span>
           <Typewriter />
         </motion.div>
 
@@ -223,7 +232,7 @@ export default function Hero() {
           initial={{ y: 16, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.5, duration: 0.45 }}
-          className="group mt-1 inline-flex items-center gap-3 rounded-full border border-aqua/25 bg-aqua/5 px-3.5 py-2 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-aqua/60 hover:bg-aqua/10 hover:shadow-[0_8px_24px_rgba(45,212,191,0.12)]"
+          className="group current-signal mt-2 inline-flex items-center gap-3 rounded-2xl border border-aqua/25 bg-aqua/5 px-4 py-2.5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-aqua/60 hover:bg-aqua/10 hover:shadow-[0_8px_24px_rgba(45,212,191,0.12)]"
         >
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-aqua opacity-70" />
@@ -255,9 +264,9 @@ export default function Hero() {
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.65, duration: 0.5 }}
-          className="mt-2 px-7 py-3 bg-gradient-to-r from-accent to-aqua text-[#04111f] font-heading font-semibold text-sm rounded-full hover:from-accent-bright hover:to-aqua hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(56,189,248,0.35)] transition-all duration-200"
+          className="cta-wave group mt-2 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-accent to-aqua px-7 py-3 font-heading text-sm font-semibold text-[#04111f] transition-all duration-200 hover:-translate-y-0.5 hover:from-accent-bright hover:to-aqua hover:shadow-[0_8px_30px_rgba(56,189,248,0.35)]"
         >
-          Dive Into My Work
+          Dive Into My Work <span aria-hidden className="transition-transform duration-200 group-hover:translate-y-0.5">↓</span>
         </motion.a>
 
         {/* Scroll indicator. Sinking pearl */}

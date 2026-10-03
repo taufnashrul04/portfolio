@@ -198,6 +198,50 @@ body::after {
   50%      { transform: translateX(30px) skewX(-8deg); opacity: 0.18; }
 }
 
+/* Hero movement stays subtle: it adds depth without competing with the content. */
+.hero-aura { animation: hero-aura-breathe 9s ease-in-out infinite; }
+.hero-avatar { animation: hero-avatar-float 6s ease-in-out infinite; }
+.hero-orb { animation: hero-orb-drift 7s ease-in-out infinite; }
+.hero-orb-delayed { animation-delay: -3.5s; }
+
+@keyframes hero-aura-breathe {
+  0%, 100% { opacity: 0.7; transform: translate(-50%, -50%) scale(0.95); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+}
+
+@keyframes hero-avatar-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes hero-orb-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.45; }
+  50% { transform: translate3d(10px, -16px, 0); opacity: 1; }
+}
+
+.current-signal { position: relative; overflow: hidden; }
+.current-signal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.10) 50%, transparent 75%);
+  transform: translateX(-130%);
+  transition: transform 0.65s ease;
+}
+.current-signal:hover::before { transform: translateX(130%); }
+
+.cta-wave { position: relative; overflow: hidden; }
+.cta-wave::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
+  transform: translateX(-130%);
+  transition: transform 0.65s ease;
+}
+.cta-wave:hover::before { transform: translateX(130%); }
+.cta-wave > * { position: relative; }
+
 /* === New utilities === */
 
 /* Glass card surface with frosted gradient border */
