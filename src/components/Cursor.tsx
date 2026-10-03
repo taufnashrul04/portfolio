@@ -18,8 +18,10 @@ export default function Cursor() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (isTouch || reduced) return;
 
-    setEnabled(true);
-    document.documentElement.classList.add("has-cursor");
+    const enableCursor = requestAnimationFrame(() => {
+      setEnabled(true);
+      document.documentElement.classList.add("has-cursor");
+    });
 
     let mx = window.innerWidth / 2;
     let my = window.innerHeight / 2;
@@ -78,6 +80,7 @@ export default function Cursor() {
     raf = requestAnimationFrame(tick);
 
     return () => {
+      cancelAnimationFrame(enableCursor);
       cancelAnimationFrame(raf);
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("mouseover", onEnter, true);

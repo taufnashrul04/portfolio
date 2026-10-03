@@ -10,7 +10,8 @@ const items = [
   { year: "2025", role: "Builder & Learning Web3 Dev", org: "Solidity · Move · Sui", link: "", highlight: true, badge: "Learning" },
   { year: "2026", role: "Co-Builder, Privacy DeFi", org: "Obscura Finance", link: "https://obscurafinance.xyz", highlight: true, badge: "Building" },
   { year: "2026", role: "Affiliate & Perp Trader", org: "Variational", link: "https://omni.variational.io/?ref=OMNISKYPOTS", highlight: false, badge: "Live" },
-  { year: "2026", role: "Community Manager & Moderator", org: "BanTol DAO", link: "https://x.com/bantoldao", highlight: false, badge: "Active" },
+  { year: "2026", role: "Collabs Manager", org: "Lunatics", link: "https://x.com/0xlunatics", highlight: true, badge: "Active" },
+  { year: "2026", role: "Community Manager & Moderator", org: "BanTol DAO", link: "https://x.com/bantoldao_", highlight: false, badge: "Active" },
 ];
 
 /**

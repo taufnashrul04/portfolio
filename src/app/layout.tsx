@@ -1,6 +1,11 @@
 import type { Metadata, Viewport } from "next";
+import { DM_Sans, JetBrains_Mono, Sora } from "next/font/google";
 import "./globals.css";
 import Cursor from "@/components/Cursor";
+
+const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
+const jetBrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono" });
+const sora = Sora({ subsets: ["latin"], variable: "--font-sora" });
 
 export const viewport: Viewport = {
   themeColor: "#04111f",
@@ -18,12 +23,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700&family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-      </head>
-      <body className="antialiased">
+      <body className={`${dmSans.variable} ${jetBrainsMono.variable} ${sora.variable} antialiased`}>
         <Cursor />
         {children}
       </body>

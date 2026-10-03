@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { Jellyfish, Kelp, WaveDivider } from "./decorations";
 
-const roles = ["Builder", "Contributor", "Trader", "Community Lead"];
+const roles = ["Builder", "Collabs Manager", "Trader", "Community Lead"];
 
 function Typewriter() {
   const [text, setText] = useState("");
@@ -212,14 +212,34 @@ export default function Hero() {
           transition={{ delay: 0.45, duration: 0.5 }}
           className="text-text-secondary text-sm md:text-base max-w-md leading-relaxed"
         >
-          Onchain since 2021. I ship products, grow communities, and surface alpha from the depths.
+          Onchain since 2021. I ship products, grow communities, and create the right connections across the ecosystem.
         </motion.p>
+
+        {/* Current collaboration signal */}
+        <motion.a
+          href="https://x.com/0xlunatics"
+          target="_blank"
+          rel="noopener noreferrer"
+          initial={{ y: 16, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.5, duration: 0.45 }}
+          className="group mt-1 inline-flex items-center gap-3 rounded-full border border-aqua/25 bg-aqua/5 px-3.5 py-2 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-aqua/60 hover:bg-aqua/10 hover:shadow-[0_8px_24px_rgba(45,212,191,0.12)]"
+        >
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-aqua opacity-70" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-aqua" />
+          </span>
+          <span>
+            <span className="block font-mono text-[9px] uppercase tracking-[2px] text-aqua">Current signal</span>
+            <span className="block text-xs font-semibold text-text-primary">Collabs Manager · Lunatics <span className="ml-1 text-aqua transition-transform group-hover:translate-x-0.5 inline-block">↗</span></span>
+          </span>
+        </motion.a>
 
         {/* Socials */}
         <motion.div
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.55, duration: 0.5 }}
+          transition={{ delay: 0.6, duration: 0.5 }}
           className="flex gap-3 mt-1"
         >
           {socials.map((s) => (

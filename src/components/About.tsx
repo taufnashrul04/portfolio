@@ -18,6 +18,7 @@ const tags = [
   { label: "DeFi", featured: false },
   { label: "Perp Trading", featured: false },
   { label: "Community", featured: false },
+  { label: "Collabs Manager", featured: true },
   { label: "Content Creator", featured: false },
   { label: "Onchain", featured: true },
 ];
@@ -50,7 +51,7 @@ export default function About() {
           <FadeIn delay={0.1} className="md:col-span-7">
             <div className="space-y-5 text-text-secondary text-[15px] md:text-base leading-[1.85] max-w-prose">
               <p>I dove into the decentralized world in <span className="text-accent font-semibold">2021</span> and never came up for air. What started as curiosity turned into a full commitment. Shipping products, growing communities, and writing about the things I surface along the way.</p>
-              <p>Today I split my time between <span className="text-accent font-semibold">building onchain products</span>, captaining communities for DAOs and protocols, and trading perpetuals across multiple platforms. I believe Web3 is best understood by diving in, not just watching from shore.</p>
+              <p>Today I split my time between <span className="text-accent font-semibold">building onchain products</span>, managing collaborations at <a href="https://x.com/0xlunatics" target="_blank" rel="noopener noreferrer" className="font-semibold text-aqua hover:text-accent transition-colors">Lunatics</a>, captaining communities for DAOs and protocols, and trading perpetuals across multiple platforms. I believe Web3 is best understood by diving in, not just watching from shore.</p>
               <p>If it lives onchain, I&apos;m probably exploring it, breaking it, or writing a thread about it.</p>
             </div>
           </FadeIn>

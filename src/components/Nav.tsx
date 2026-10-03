@@ -37,16 +37,21 @@ export default function Nav() {
     return () => window.removeEventListener("scroll", handler);
   }, [updateActive]);
 
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
   const handleClick = (href: string) => {
     setOpen(false);
-    document.body.style.overflow = "";
     const el = document.querySelector(href);
     el?.scrollIntoView({ behavior: "smooth" });
   };
 
   const toggleMenu = () => {
-    setOpen(!open);
-    document.body.style.overflow = !open ? "hidden" : "";
+    setOpen((isOpen) => !isOpen);
   };
 
   return (

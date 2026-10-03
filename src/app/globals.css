@@ -24,9 +24,9 @@
   --color-aqua-glow: rgba(45, 212, 191, 0.10);
   --color-coral: #F472B6;           /* coral pink (rare highlight) */
 
-  --font-heading: 'Sora', sans-serif;
-  --font-body: 'DM Sans', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-heading: var(--font-sora), sans-serif;
+  --font-body: var(--font-dm-sans), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
 html {
