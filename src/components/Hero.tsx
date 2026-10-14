@@ -125,6 +125,14 @@ const socials = [
   { href: "https://t.me/tauf_n", label: "Telegram", icon: <path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0h-.056zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/> },
 ];
 
+const currentSignals = [
+  { label: "NeoFi Protocol", meta: "Live project", href: "https://neofi-shark.vercel.app/" },
+  { label: "PerpTracker", meta: "Live tool", href: "https://perptracker.vercel.app/" },
+  { label: "Variational", meta: "Affiliate", href: "https://omni.variational.io/?ref=OMNISKYPOTS" },
+  { label: "Lunatics", meta: "Collabs manager", href: "https://x.com/0xlunatics" },
+  { label: "BanTol DAO", meta: "Community manager", href: "https://x.com/bantoldao_" },
+];
+
 export default function Hero() {
   return (
     <section id="hero" className="relative flex min-h-[760px] items-center justify-center overflow-hidden px-0 py-28 text-center md:min-h-[820px] md:py-32">
@@ -224,25 +232,42 @@ export default function Hero() {
           Onchain since 2021. I ship products, grow communities, and create the right connections across the ecosystem.
         </motion.p>
 
-        {/* Current live project signal */}
-        <motion.a
-          href="https://neofi-shark.vercel.app/"
-          target="_blank"
-          rel="noopener noreferrer"
+        {/* Live project and collaboration ticker */}
+        <motion.div
           initial={{ y: 16, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.5, duration: 0.45 }}
-          className="group current-signal mt-2 inline-flex items-center gap-3 rounded-2xl border border-aqua/25 bg-aqua/5 px-4 py-2.5 text-left transition-all duration-200 hover:border-aqua/60 hover:bg-aqua/10 hover:shadow-[0_8px_24px_rgba(45,212,191,0.12)]"
+          className="current-signal mt-2 w-[min(100%,390px)] rounded-2xl border border-aqua/25 bg-aqua/5 px-4 py-3 text-left transition-all duration-200 hover:border-aqua/60 hover:bg-aqua/10 hover:shadow-[0_8px_24px_rgba(45,212,191,0.12)]"
         >
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-aqua opacity-70" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-aqua" />
-          </span>
-          <span>
-            <span className="block font-mono text-[9px] uppercase tracking-[2px] text-aqua">Current signal · live</span>
-            <span className="current-signal-copy block text-xs font-semibold text-text-primary">NeoFi Protocol · Explore live <span className="ml-1 inline-block text-aqua">↗</span></span>
-          </span>
-        </motion.a>
+          <div className="mb-2 flex items-center gap-2">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-aqua opacity-70" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-aqua" />
+            </span>
+            <span className="font-mono text-[9px] uppercase tracking-[2px] text-aqua">Current signals</span>
+            <span className="ml-auto font-mono text-[8px] uppercase tracking-[1.5px] text-text-tertiary">live feed</span>
+          </div>
+          <div className="current-signal-viewport">
+            <div className="signal-track">
+              {[...currentSignals, ...currentSignals].map((signal, index) => (
+                <a
+                  key={`${signal.label}-${index}`}
+                  href={signal.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-hidden={index >= currentSignals.length}
+                  tabIndex={index >= currentSignals.length ? -1 : undefined}
+                  className="signal-item"
+                >
+                  <span className="signal-item-dot" />
+                  <span className="font-semibold text-text-primary">{signal.label}</span>
+                  <span className="text-text-tertiary">{signal.meta}</span>
+                  <span className="text-aqua">↗</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </motion.div>
 
         {/* Socials */}
         <motion.div
