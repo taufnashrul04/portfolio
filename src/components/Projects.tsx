@@ -3,7 +3,18 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import Image from "next/image";
 
-const projects = [
+type Project = {
+  name: string;
+  desc: string;
+  tags: string[];
+  link: string;
+  image?: string;
+  featured: boolean;
+  role: string;
+  visual?: "neofi" | "perptracker";
+};
+
+const projects: Project[] = [
   {
     name: "Obscura Finance",
     desc: "Privacy-first DeFi protocol on Sui featuring shielded swaps, private vaults, and permissionless liquidity pools. Co-built from the seabed up.",
@@ -12,6 +23,24 @@ const projects = [
     image: "/assets/obscura.png",
     featured: true,
     role: "Co-Builder",
+  },
+  {
+    name: "NeoFi Protocol",
+    desc: "Institutional derivatives on Rialo for perpetuals, FX, options, and real-world assets — powered by CBOE market data.",
+    tags: ["Rialo", "Perps", "Options", "RWA"],
+    link: "https://neofi-shark.vercel.app/",
+    featured: true,
+    role: "Live Product",
+    visual: "neofi",
+  },
+  {
+    name: "PerpTracker",
+    desc: "A cross-DEX perpetual funding-rate arbitrage dashboard for delta-neutral opportunities and points calculations.",
+    tags: ["Funding Rates", "Arbitrage", "Dashboard"],
+    link: "https://perptracker.vercel.app/",
+    featured: true,
+    role: "Live Tool",
+    visual: "perptracker",
   },
   {
     name: "Perpetual & Spot Trader",
@@ -42,7 +71,31 @@ const projects = [
   },
 ];
 
-function FeaturedCard({ p }: { p: typeof projects[0] }) {
+function ProjectVisual({ project }: { project: Project }) {
+  if (project.image) {
+    return <Image src={project.image} alt={project.name} fill className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />;
+  }
+
+  const isNeoFi = project.visual === "neofi";
+  return (
+    <div className={`project-visual project-visual-${project.visual} absolute inset-0 overflow-hidden p-6 md:p-8`}>
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_20%,rgba(255,255,255,0.18),transparent_22%),radial-gradient(circle_at_82%_80%,rgba(56,189,248,0.22),transparent_35%)]" />
+      <div className="relative flex h-full flex-col justify-between">
+        <div className="flex items-center justify-between">
+          <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 font-mono text-[9px] uppercase tracking-[2px] text-white/90">Live build</span>
+          <span className="h-2 w-2 rounded-full bg-aqua shadow-[0_0_14px_rgba(45,212,191,1)]" />
+        </div>
+        <div>
+          <p className="font-mono text-[10px] uppercase tracking-[3px] text-white/60">{isNeoFi ? "Rialo derivatives" : "Market intelligence"}</p>
+          <p className="mt-2 font-heading text-3xl font-bold tracking-tight text-white md:text-4xl">{isNeoFi ? "NEOFI" : "PERP\nTRACKER"}</p>
+        </div>
+      </div>
+      <div className="project-visual-grid absolute inset-0" />
+    </div>
+  );
+}
+
+function FeaturedCard({ p }: { p: Project }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
   return (
@@ -67,12 +120,7 @@ function FeaturedCard({ p }: { p: typeof projects[0] }) {
       <div className="grid md:grid-cols-2 relative z-[1]">
         {/* Image */}
         <div className="relative h-[220px] md:h-full overflow-hidden">
-          <Image
-            src={p.image}
-            alt={p.name}
-            fill
-            className="object-cover group-hover:scale-[1.04] transition-transform duration-700"
-          />
+          <ProjectVisual project={p} />
           <div className="absolute inset-0 bg-gradient-to-r from-transparent to-surface/90 hidden md:block" />
           <div className="absolute inset-0 bg-gradient-to-t from-surface to-transparent md:hidden" />
         </div>
@@ -103,7 +151,7 @@ function FeaturedCard({ p }: { p: typeof projects[0] }) {
   );
 }
 
-function Card({ p, i }: { p: typeof projects[0]; i: number }) {
+function Card({ p, i }: { p: Project; i: number }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
   return (
@@ -126,12 +174,7 @@ function Card({ p, i }: { p: typeof projects[0]; i: number }) {
 
       {/* Image */}
       <div className="relative h-[170px] overflow-hidden">
-        <Image
-          src={p.image}
-          alt={p.name}
-          fill
-          className="object-cover group-hover:scale-[1.06] transition-transform duration-500"
-        />
+        <ProjectVisual project={p} />
         <div className="absolute inset-0 bg-gradient-to-t from-surface via-surface/40 to-transparent" />
       </div>
 

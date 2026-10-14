@@ -224,23 +224,23 @@ export default function Hero() {
           Onchain since 2021. I ship products, grow communities, and create the right connections across the ecosystem.
         </motion.p>
 
-        {/* Current collaboration signal */}
+        {/* Current live project signal */}
         <motion.a
-          href="https://x.com/0xlunatics"
+          href="https://neofi-shark.vercel.app/"
           target="_blank"
           rel="noopener noreferrer"
           initial={{ y: 16, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.5, duration: 0.45 }}
-          className="group current-signal mt-2 inline-flex items-center gap-3 rounded-2xl border border-aqua/25 bg-aqua/5 px-4 py-2.5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-aqua/60 hover:bg-aqua/10 hover:shadow-[0_8px_24px_rgba(45,212,191,0.12)]"
+          className="group current-signal mt-2 inline-flex items-center gap-3 rounded-2xl border border-aqua/25 bg-aqua/5 px-4 py-2.5 text-left transition-all duration-200 hover:border-aqua/60 hover:bg-aqua/10 hover:shadow-[0_8px_24px_rgba(45,212,191,0.12)]"
         >
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-aqua opacity-70" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-aqua" />
           </span>
           <span>
-            <span className="block font-mono text-[9px] uppercase tracking-[2px] text-aqua">Current signal</span>
-            <span className="block text-xs font-semibold text-text-primary">Collabs Manager · Lunatics <span className="ml-1 text-aqua transition-transform group-hover:translate-x-0.5 inline-block">↗</span></span>
+            <span className="block font-mono text-[9px] uppercase tracking-[2px] text-aqua">Current signal · live</span>
+            <span className="current-signal-copy block text-xs font-semibold text-text-primary">NeoFi Protocol · Explore live <span className="ml-1 inline-block text-aqua">↗</span></span>
           </span>
         </motion.a>
 

@@ -234,6 +234,29 @@ body::after {
   transition: transform 0.65s ease;
 }
 .current-signal:hover::before { transform: translateX(130%); }
+.current-signal-copy { animation: signal-sway 3.6s ease-in-out infinite; }
+.current-signal:hover .current-signal-copy { animation-play-state: paused; }
+.current-signal:hover .current-signal-copy { color: var(--color-aqua); }
+
+@keyframes signal-sway {
+  0%, 100% { transform: translateX(-7px); }
+  50% { transform: translateX(7px); }
+}
+
+.project-visual { isolation: isolate; }
+.project-visual-neofi {
+  background: linear-gradient(135deg, #101a3c 0%, #2346a1 52%, #0c9c9a 100%);
+}
+.project-visual-perptracker {
+  background: linear-gradient(135deg, #17112a 0%, #53267e 52%, #dc6a41 100%);
+}
+.project-visual-grid {
+  z-index: -1;
+  opacity: 0.24;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.45) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.45) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to bottom, transparent, black);
+}
 
 .cta-wave { position: relative; overflow: hidden; }
 .cta-wave::before {
